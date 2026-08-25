@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lonari Foods | SPR Masale & Rajshahi — Rasoighar Ka Raja</title>
+<meta name="description" content="Lonari Foods manufactures authentic Indian spices, masalas, papad, pickles and instant premixes under the SPR Masale and Rajshahi brands. Distributor and wholesale enquiries welcome across Maharashtra." />
+
+<!--
+  ============================================================
+  HOW TO USE THIS FILE
+  ============================================================
+  1. This is a single, self-contained HTML file — no build step,
+     no React, no dependencies except Google Fonts + Lucide icons
+     (both loaded via CDN links below).
+  2. Every image below is a placeholder from placehold.co, clearly
+     labeled with what real photo should go there. Search this
+     file for "REPLACE IMAGE" to find every spot.
+  3. Attach this file to your first prompt in GoDaddy's Airo/Trio
+     AI Builder — it can read HTML files directly and will use
+     this as the base to build from.
+  4. The contact form at the bottom does not send anywhere yet —
+     it just shows a thank-you message. Airo can wire this to a
+     real form handler, or you can ask it to add one.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  :root{
+    --cream:#FBF1E3;
+    --cream-alt:#F4E6CD;
+    --border:#E7D3B2;
+    --ink:#2B1608;
+    --body:#6E5240;
+    --muted:#A98D6E;
+    --paprika:#B23A1C;
+    --paprika-dark:#7C2712;
+    --turmeric:#D99B2B;
+    --turmeric-ink:#3D2508;
+    --green:#4A7C3F;
+    --white:#FFFFFF;
+    --radius-lg:1.75rem;
+    --radius-md:1.25rem;
+    --radius-sm:0.75rem;
+    --shadow-soft:0 4px 20px rgba(43,22,8,0.07);
+    --shadow-lift:0 20px 40px rgba(43,22,8,0.16);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', system-ui, sans-serif;
+    background:var(--cream);
+    color:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  input, textarea, select{font-family:inherit; font-size:0.9rem;}
+
+  .font-display{ font-family:'Fraunces', Georgia, serif; font-optical-sizing:auto; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 20px; }
+  @media(min-width:640px){ .wrap{ padding:0 32px; } }
+  @media(min-width:1024px){ .wrap{ padding:0 48px; } }
+
+  section{ padding:80px 0; }
+  @media(max-width:640px){ section{ padding:56px 0; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.22em; color:var(--paprika);
+  }
+  .eyebrow .rule{ height:1px; width:20px; background:var(--paprika); }
+
+  .heading-block{ max-width:640px; margin:0 auto; text-align:center; }
+  .heading-block h2{ margin-top:18px; font-size:2rem; line-height:1.15; color:var(--ink); }
+  @media(min-width:640px){ .heading-block h2{ font-size:2.5rem; } }
+  @media(min-width:1024px){ .heading-block h2{ font-size:3rem; } }
+  .heading-block p{ margin-top:16px; }
+  .accent{ color:var(--paprika); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    border-radius:999px; padding:16px 28px; font-size:0.9rem; font-weight:600;
+    transition:transform 0.25s ease, filter 0.25s ease;
+  }
+  .btn:hover{ filter:brightness(1.08); }
+  .btn-primary{ background:var(--paprika); color:var(--white); box-shadow:var(--shadow-soft); }
+  .btn-gold{ background:var(--turmeric); color:var(--turmeric-ink); }
+  .btn-outline{ border:1px solid rgba(255,255,255,0.6); color:var(--white); }
+  .btn-outline:hover{ background:var(--white); color:var(--ink); }
+
+  /* ---------- Announcement bar ---------- */
+  .announcement{ background:var(--ink); color:var(--cream); text-align:center; font-size:12px; font-weight:500; letter-spacing:0.02em; padding:10px 16px; }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40; background:rgba(251,241,227,0.95);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--border);
+  }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .logo-block span{ display:block; }
+  .logo-title{ font-size:1.25rem; font-weight:700; color:var(--ink); }
+  .logo-sub{ font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.2em; color:var(--paprika); }
+  .nav-links{ display:none; gap:32px; }
+  .nav-links a{ font-size:0.9rem; font-weight:500; color:var(--ink); }
+  .nav-cta{ display:none; }
+  .nav-toggle{ display:block; color:var(--ink); }
+  @media(min-width:1024px){
+    .nav-links{ display:flex; }
+    .nav-cta{ display:inline-flex; }
+    .nav-toggle{ display:none; }
+  }
+  .mobile-menu{ display:none; flex-direction:column; gap:4px; padding:12px 20px 16px; border-top:1px solid var(--border); }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ padding:10px 4px; font-size:0.9rem; font-weight:500; color:var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; min-height:620px; overflow:hidden; display:flex; align-items:center; }
+  .hero img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero .overlay{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(43,22,8,0.92) 0%, rgba(124,39,18,0.7) 45%, transparent 100%); }
+  .hero-content{ position:relative; max-width:640px; padding:80px 0; color:var(--white); }
+  .hero-content .eyebrow{ color:var(--turmeric); }
+  .hero-content h1{ margin-top:12px; font-size:2.75rem; line-height:1.05; font-weight:700; }
+  @media(min-width:640px){ .hero-content h1{ font-size:3.75rem; } }
+  @media(min-width:1024px){ .hero-content h1{ font-size:4.5rem; } }
+  .hero-content p{ margin-top:20px; max-width:520px; font-size:1rem; color:rgba(255,255,255,0.85); }
+  .hero-actions{ margin-top:28px; display:flex; flex-wrap:wrap; gap:14px; }
+
+  /* ---------- Category grid (Suhana-style "I'm looking for..." grid) ---------- */
+  .cat-grid{ margin-top:40px; display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media(min-width:640px){ .cat-grid{ grid-template-columns:repeat(4,1fr); } }
+  .cat-card{ border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; background:var(--white); box-shadow:var(--shadow-soft); transition:transform 0.3s ease; }
+  .cat-card:hover{ transform:translateY(-4px); }
+  .cat-card img{ height:120px; width:100%; object-fit:cover; }
+  .cat-card p{ padding:14px; text-align:center; font-family:'Fraunces',serif; font-weight:600; color:var(--ink); font-size:0.95rem; }
+
+  /* ---------- Pillars / feature cards ---------- */
+  .pillars{ margin-top:36px; display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:640px){ .pillars{ grid-template-columns:1fr 1fr; } }
+  .pillar-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow-soft); }
+  .pillar-icon{ display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--turmeric); color:var(--turmeric-ink); }
+  .pillar-card h3{ margin-top:16px; font-family:'Fraunces',serif; font-size:1rem; font-weight:600; color:var(--ink); }
+  .pillar-card p{ margin-top:6px; font-size:0.875rem; }
+
+  /* ---------- About split ---------- */
+  .about-grid{ display:grid; gap:56px; align-items:center; }
+  @media(min-width:1024px){ .about-grid{ grid-template-columns:1fr 1fr; gap:80px; } }
+  .about-media{ position:relative; }
+  .about-media img{ border-radius:2rem; box-shadow:var(--shadow-lift); height:420px; width:100%; object-fit:cover; }
+  .badge-float{
+    position:absolute; right:8px; bottom:-24px; max-width:220px; background:var(--white);
+    border:1px solid var(--border); border-radius:1.5rem; padding:20px; box-shadow:var(--shadow-lift);
+  }
+  @media(min-width:640px){ .badge-float{ right:24px; } }
+  .badge-float .yr{ font-family:'Fraunces',serif; font-size:1.75rem; font-weight:700; color:var(--paprika); }
+  .badge-float p{ margin-top:4px; font-size:0.85rem; }
+  .about-copy p{ margin-top:16px; }
+
+  /* ---------- Promo banner ---------- */
+  .promo{ background:var(--paprika); text-align:center; padding:56px 0; }
+  .promo p{ font-family:'Fraunces',serif; font-size:1.5rem; font-weight:700; color:var(--white); max-width:640px; margin:0 auto; }
+  @media(min-width:640px){ .promo p{ font-size:1.875rem; } }
+  .promo .btn{ margin-top:20px; }
+
+  /* ---------- Grids: reasons / industries / products / process ---------- */
+  .grid-4{ margin-top:56px; display:grid; grid-template-columns:1fr; gap:20px; }
+  @media(min-width:640px){ .grid-4{ grid-template-columns:1fr 1fr; } }
+  @media(min-width:1024px){ .grid-4{ grid-template-columns:repeat(4,1fr); } }
+
+  .reason-card{ background:var(--white); border:1px solid var(--border); border-radius:1.5rem; padding:24px; box-shadow:var(--shadow-soft); }
+  .reason-icon{ display:grid; place-items:center; width:48px; height:48px; border-radius:16px; background:var(--paprika); color:var(--white); }
+  .reason-card h3{ margin-top:20px; font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; color:var(--ink); }
+  .reason-card p{ margin-top:8px; font-size:0.875rem; }
+
+  .industry-card{ background:var(--white); border:1px solid var(--border); border-radius:1rem; padding:20px; display:flex; gap:16px; align-items:flex-start; box-shadow:var(--shadow-soft); }
+  .industry-icon{ display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border-radius:12px; background:rgba(178,58,28,0.1); color:var(--paprika); }
+  .industry-card h3{ font-family:'Fraunces',serif; font-size:1rem; font-weight:600; color:var(--ink); }
+  .industry-card p{ margin-top:2px; font-size:0.85rem; }
+
+  .product-card{ background:var(--white); border:1px solid var(--border); border-radius:1.75rem; overflow:hidden; box-shadow:var(--shadow-soft); transition:transform 0.3s ease; }
+  .product-card:hover{ transform:translateY(-4px); }
+  .product-card img{ height:220px; width:100%; object-fit:cover; }
+  .product-card .pc-body{ padding:20px; }
+  .product-card h3{ font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; color:var(--ink); }
+  .product-card p{ margin-top:8px; font-size:0.875rem; }
+  .view-link{ margin-top:16px; display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; font-weight:600; color:var(--paprika); }
+
+  .process-grid{ margin-top:48px; display:grid; gap:40px; align-items:center; }
+  @media(min-width:1024px){ .process-grid{ grid-template-columns:1fr 1fr; } }
+  .process-imgs{ display:grid; gap:24px; }
+  .process-imgs img{ height:240px; width:100%; object-fit:cover; border-radius:1.5rem; box-shadow:var(--shadow-soft); }
+  .step-list{ display:grid; grid-template-columns:1fr; gap:20px; }
+  @media(min-width:640px){ .step-list{ grid-template-columns:1fr 1fr; } }
+  .step-card{ background:var(--white); border:1px solid var(--border); border-radius:1.5rem; padding:22px; }
+  .step-top{ display:flex; align-items:center; justify-content:space-between; }
+  .step-icon{ display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--paprika); color:var(--white); }
+  .step-num{ font-family:'Fraunces',serif; font-size:1.5rem; font-weight:700; color:rgba(178,58,28,0.2); }
+  .step-card h3{ margin-top:18px; font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; color:var(--ink); }
+  .step-card p{ margin-top:6px; font-size:0.875rem; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ margin-top:40px; display:flex; flex-direction:column; gap:12px; max-width:800px; margin-left:auto; margin-right:auto; }
+  .faq-item{ background:var(--white); border:1px solid var(--border); border-radius:1rem; overflow:hidden; box-shadow:var(--shadow-soft); }
+  .faq-q{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; text-align:left; }
+  .faq-q span{ font-family:'Fraunces',serif; font-size:1rem; font-weight:600; color:var(--ink); }
+  .faq-q svg{ color:var(--paprika); flex-shrink:0; transition:transform 0.3s ease; }
+  .faq-item.open .faq-q svg{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+  .faq-item.open .faq-a{ max-height:220px; }
+  .faq-a p{ padding:0 22px 20px; font-size:0.9rem; line-height:1.6; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ margin-top:56px; display:grid; gap:32px; }
+  @media(min-width:1024px){ .contact-grid{ grid-template-columns:1.1fr 0.9fr; } }
+  .contact-form{ background:var(--white); border:1px solid var(--border); border-radius:1.75rem; padding:32px; box-shadow:var(--shadow-soft); }
+  .form-grid{ display:grid; grid-template-columns:1fr; gap:20px; }
+  @media(min-width:640px){ .form-grid{ grid-template-columns:1fr 1fr; } }
+  .field label{ font-size:0.875rem; font-weight:500; color:var(--ink); }
+  .field input, .field select, .field textarea{
+    margin-top:8px; width:100%; border-radius:0.75rem; padding:12px 16px;
+    background:var(--cream); border:1px solid var(--border); outline:none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--paprika); }
+  .field.full{ grid-column:1 / -1; }
+  .form-msg{ margin-top:12px; font-size:0.875rem; color:var(--green); min-height:1.2em; }
+
+  .contact-list{ background:var(--white); border:1px solid var(--border); border-radius:1.75rem; padding:26px; box-shadow:var(--shadow-soft); }
+  .contact-list li{ display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--border); }
+  .contact-list li:first-child{ padding-top:0; }
+  .contact-list li:last-child{ padding-bottom:0; border-bottom:none; }
+  .contact-icon{ display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border-radius:12px; background:rgba(178,58,28,0.1); color:var(--paprika); }
+  .contact-list .lbl{ font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); }
+  .contact-list .val{ margin-top:2px; font-size:0.9rem; font-weight:500; color:var(--ink); }
+
+  .map-placeholder{
+    margin-top:24px; height:220px; display:grid; place-items:center; text-align:center;
+    border:1px dashed var(--border); border-radius:1.75rem; background:var(--cream-alt);
+  }
+  .map-placeholder p.title{ margin-top:12px; font-family:'Fraunces',serif; font-weight:600; color:var(--ink); }
+  .map-placeholder p.sub{ margin-top:4px; font-size:0.85rem; }
+
+  /* ---------- Newsletter ---------- */
+  .newsletter{ background:var(--ink); text-align:center; padding:64px 0; }
+  .newsletter h3{ font-family:'Fraunces',serif; font-size:1.5rem; font-weight:700; color:var(--cream); }
+  .newsletter form{ margin:20px auto 0; max-width:420px; display:flex; gap:8px; }
+  .newsletter input{ width:100%; border-radius:999px; padding:14px 20px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:var(--cream); outline:none; }
+  .newsletter input::placeholder{ color:rgba(251,241,227,0.5); }
+  .newsletter button{ flex-shrink:0; border-radius:999px; padding:14px 22px; font-size:0.9rem; font-weight:700; background:var(--turmeric); color:var(--turmeric-ink); }
+
+  /* ---------- Footer ---------- */
+  footer.site{ background:#1C0F06; padding:48px 0 24px; color:rgba(251,241,227,0.6); }
+  .footer-grid{ display:grid; grid-template-columns:1fr; gap:32px; }
+  @media(min-width:640px){ .footer-grid{ grid-template-columns:1.4fr 1fr 1fr; } }
+  .footer-brand .logo-title{ color:var(--cream); }
+  .footer-brand p{ margin-top:12px; font-size:0.85rem; max-width:280px; }
+  .footer-col h4{ font-family:'Fraunces',serif; color:var(--cream); font-size:0.95rem; margin-bottom:14px; }
+  .footer-col li{ margin-bottom:8px; font-size:0.85rem; }
+  .footer-bottom{ margin-top:40px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.08); text-align:center; font-size:0.8rem; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:all 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible{ opacity:1; transform:translate(0,0); }
+  .reveal-left{ transform:translateX(-24px); }
+  .reveal-left.visible{ transform:translate(0,0); }
+  .reveal-right{ transform:translateX(24px); }
+  .reveal-right.visible{ transform:translate(0,0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-left, .reveal-right{ opacity:1 !important; transform:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="announcement">Now onboarding new distributors across Maharashtra — enquire today</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav-row">
+    <div class="logo-block">
+      <span class="logo-title font-display">Lonari Foods</span>
+      <span class="logo-sub">Rasoighar Ka Raja</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#industries">Industries</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Get quote</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#industries">Industries</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <!-- REPLACE IMAGE: wide hero photo of spices/masalas laid out, or your product range -->
+    <img class="bg" src="https://placehold.co/1600x900/d9b48f/2B1608?text=REPLACE%3A+hero+spice+photo" alt="Traditional Indian spices and masalas" />
+    <div class="overlay"></div>
+    <div class="wrap">
+      <div class="hero-content">
+        <span class="eyebrow">Lonari Foods Products</span>
+        <h1 class="font-display">Rasoighar Ka Raja</h1>
+        <p>Authentic Indian taste from two trusted brands – SPR Masale and Rajshahi. Quality spices, masalas, papad, pickles and premixes made for every kitchen.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Become a distributor <i data-lucide="arrow-right"></i></a>
+          <a href="#" class="btn btn-outline"><i data-lucide="download"></i> Download catalogue</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORY SHOWCASE ============ -->
+  <section>
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>Categories<span class="rule"></span></span>
+        <h2 class="font-display">Everything your shelf needs, from one supplier</h2>
+      </div>
+      <div class="cat-grid">
+        <div class="reveal cat-card">
+          <!-- REPLACE IMAGE: masala/spice powder shot -->
+          <img src="https://placehold.co/400x300/d9772f/2B1608?text=Masalas" alt="Masalas & Spices" />
+          <p>Masalas & Spices</p>
+        </div>
+        <div class="reveal cat-card">
+          <!-- REPLACE IMAGE: papad shot -->
+          <img src="https://placehold.co/400x300/e0a83a/2B1608?text=Papad" alt="Papad" />
+          <p>Papad</p>
+        </div>
+        <div class="reveal cat-card">
+          <!-- REPLACE IMAGE: pickle jar shot -->
+          <img src="https://placehold.co/400x300/b5451b/2B1608?text=Pickles" alt="Pickles" />
+          <p>Pickles</p>
+        </div>
+        <div class="reveal cat-card">
+          <!-- REPLACE IMAGE: premix packet shot -->
+          <img src="https://placehold.co/400x300/c99a6a/2B1608?text=Premixes" alt="Instant Premixes" />
+          <p>Instant Premixes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal-left about-media">
+        <!-- REPLACE IMAGE: factory / manufacturing unit photo -->
+        <img src="https://placehold.co/1200x1408/c99a6a/2B1608?text=REPLACE%3A+factory+photo" alt="Lonari Foods manufacturing unit" />
+        <div class="badge-float">
+          <p class="yr font-display">2009</p>
+          <p>SPR Masale started operations in 2009.</p>
+        </div>
+      </div>
+      <div class="reveal-right about-copy">
+        <span class="eyebrow">About Lonari Foods</span>
+        <h2 class="font-display" style="margin-top:16px; font-size:2rem; line-height:1.15; color:var(--ink);">From a medium-scale unit to a trusted food brand</h2>
+        <p>SPR Masale, founded in 2009, is a medium-scale manufacturing unit with multiple distributors across Maharashtra. Under the Lonari Foods umbrella, we serve the market through two product brands – SPR Masale and Rajshahi.</p>
+        <p>Our vision is to deliver authentic taste and quality Indian food products with the tagline "Rasoighar Ka Raja". Every product is made to bring the flavour of a home kitchen to households and businesses.</p>
+
+        <div class="pillars">
+          <div class="reveal pillar-card">
+            <span class="pillar-icon"><i data-lucide="leaf"></i></span>
+            <h3>Authentic recipes</h3>
+            <p>Traditional Indian formulations under SPR Masale and Rajshahi brands.</p>
+          </div>
+          <div class="reveal pillar-card">
+            <span class="pillar-icon"><i data-lucide="factory"></i></span>
+            <h3>Quality manufacturing</h3>
+            <p>Medium-scale unit with hygienic processing and batch-wise quality checks.</p>
+          </div>
+          <div class="reveal pillar-card">
+            <span class="pillar-icon"><i data-lucide="hand-coins"></i></span>
+            <h3>Affordable pricing</h3>
+            <p>Competitive trade rates designed to protect distributor and retailer margins.</p>
+          </div>
+          <div class="reveal pillar-card">
+            <span class="pillar-icon"><i data-lucide="truck"></i></span>
+            <h3>Reliable distribution</h3>
+            <p>Multiple distributors across Maharashtra with planned dispatch cycles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROMO BANNER ============ -->
+  <section class="promo">
+    <div class="wrap">
+      <p class="font-display">Distributor onboarding open for 2026 — limited territories left</p>
+      <a href="#contact" class="btn btn-gold">Reserve your territory</a>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PRODUCTS ============ -->
+  <section id="products" style="background:var(--cream-alt);">
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>Featured products<span class="rule"></span></span>
+        <h2 class="font-display">A taste of our <span class="accent">best sellers</span></h2>
+        <p>Explore a few popular products from SPR Masale and Rajshahi.</p>
+      </div>
+      <div class="grid-4">
+        <a href="#" class="reveal product-card">
+          <!-- REPLACE IMAGE: real product shot -->
+          <img src="https://placehold.co/500x400/d9772f/2B1608?text=SPR+Masala" alt="SPR Masala – Special Blend" />
+          <div class="pc-body">
+            <h3>SPR Masala – Special Blend</h3>
+            <p>Aromatic everyday masala for curries and sabzis. Made with carefully selected spices for consistent taste.</p>
+            <span class="view-link">View details <i data-lucide="arrow-up-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="reveal product-card">
+          <!-- REPLACE IMAGE: real product shot -->
+          <img src="https://placehold.co/500x400/b5451b/2B1608?text=Rajshahi+Pickle" alt="Rajshahi Pickle – Mixed" />
+          <div class="pc-body">
+            <h3>Rajshahi Pickle – Mixed</h3>
+            <p>Traditional mixed pickle with bold, authentic flavour. Perfect with rice, roti or snacks.</p>
+            <span class="view-link">View details <i data-lucide="arrow-up-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="reveal product-card">
+          <!-- REPLACE IMAGE: real product shot -->
+          <img src="https://placehold.co/500x400/e0a83a/2B1608?text=SPR+Papad" alt="SPR Papad – Plain" />
+          <div class="pc-body">
+            <h3>SPR Papad – Plain</h3>
+            <p>Thin, crispy papad made using traditional recipes. Ideal for daily meals and special occasions.</p>
+            <span class="view-link">View details <i data-lucide="arrow-up-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="reveal product-card">
+          <!-- REPLACE IMAGE: real product shot -->
+          <img src="https://placehold.co/500x400/c99a6a/2B1608?text=Rajshahi+Premix" alt="Rajshahi Premix" />
+          <div class="pc-body">
+            <h3>Rajshahi Premix</h3>
+            <p>Ready-to-cook premix for quick Indian dishes. Just add water or curd and cook in minutes.</p>
+            <span class="view-link">View details <i data-lucide="arrow-up-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="reveal" style="margin-top:40px; text-align:center;">
+        <a href="#" class="btn btn-primary">View more products <i data-lucide="arrow-up-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE ============ -->
+  <section id="why-us">
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>Why Lonari<span class="rule"></span></span>
+        <h2 class="font-display">Built for partners who <span class="accent">resell with confidence</span></h2>
+        <p>Everything we do is measured against one question: will the shopkeeper reorder next month?</p>
+      </div>
+      <div class="grid-4">
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="soup"></i></span><h3>Authentic taste</h3><p>Spices, masalas, papad, pickles and premixes made for real Indian kitchens.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="sparkles"></i></span><h3>Quality focus</h3><p>Vision to deliver authentic taste and quality Indian food products.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="indian-rupee"></i></span><h3>Affordable pricing</h3><p>Trade rates that work for distributors, retailers and HoReCa partners.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="truck"></i></span><h3>Reliable distribution</h3><p>Multiple distributors across Maharashtra with structured dispatch.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="shield-check"></i></span><h3>Trusted since 2009</h3><p>SPR Masale has been serving the market for over 15 years.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="timer"></i></span><h3>Fast delivery</h3><p>Quick order turnaround and priority restocking for active partners.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="clipboard-check"></i></span><h3>Quality control</h3><p>Batch-wise checks on aroma, colour, moisture and packing integrity.</p></div>
+        <div class="reveal reason-card"><span class="reason-icon"><i data-lucide="layout-grid"></i></span><h3>Wide product range</h3><p>Multiple SKUs across spices, masalas, papad, pickles and premixes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section id="industries" style="background:var(--cream-alt);">
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>Industries we serve<span class="rule"></span></span>
+        <h2 class="font-display">One supply partner for <span class="accent">every kind of buyer</span></h2>
+        <p>Retail, wholesale, HoReCa and institutional — packed, priced and delivered to fit each channel.</p>
+      </div>
+      <div class="grid-4">
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="store"></i></span><div><h3>Retail stores</h3><p>Kirana and neighbourhood shops</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="warehouse"></i></span><div><h3>Wholesalers</h3><p>Bulk packs with slab pricing</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="shopping-cart"></i></span><div><h3>Supermarkets</h3><p>Shelf-ready retail formats</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="hotel"></i></span><div><h3>Hotels</h3><p>Consistent kitchen-grade supply</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="utensils-crossed"></i></span><div><h3>Restaurants</h3><p>High-volume masala packs</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="chef-hat"></i></span><div><h3>Catering</h3><p>Event-scale ordering support</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="building-2"></i></span><div><h3>Institutional buyers</h3><p>Canteens, hostels and corporates</p></div></div>
+        <div class="reveal industry-card"><span class="industry-icon"><i data-lucide="globe-2"></i></span><div><h3>Modern trade & export</h3><p>Export-ready documentation coming soon</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="how-we-work">
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>How we work<span class="rule"></span></span>
+        <h2 class="font-display">From first enquiry to <span class="accent">delivered stock in clear steps</span></h2>
+        <p>No guesswork, no silent gaps — you know exactly where your order stands.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-imgs">
+          <!-- REPLACE IMAGE: photo of manufacturing/production line -->
+          <img class="reveal-left" src="https://placehold.co/800x400/c99a6a/2B1608?text=REPLACE%3A+manufacturing" alt="Manufacturing process" />
+          <!-- REPLACE IMAGE: photo of QC/packaging -->
+          <img class="reveal-right" src="https://placehold.co/800x400/e0a83a/2B1608?text=REPLACE%3A+QC+%2F+packaging" alt="Quality control and packaging" />
+        </div>
+        <div class="step-list">
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="message-square"></i></span><span class="step-num">01</span></div><h3>Inquiry</h3><p>Share your category, volume and location.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="file-text"></i></span><span class="step-num">02</span></div><h3>Quotation</h3><p>Slab-wise pricing and margin sheet within 24 hours.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="check-circle-2"></i></span><span class="step-num">03</span></div><h3>Order confirmation</h3><p>SKU mix, packing format and dispatch date locked.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="factory"></i></span><span class="step-num">04</span></div><h3>Manufacturing</h3><p>Fresh production against your confirmed order.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="clipboard-check"></i></span><span class="step-num">05</span></div><h3>Quality check</h3><p>Batch-wise QC on aroma, colour and moisture.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="package"></i></span><span class="step-num">06</span></div><h3>Packaging</h3><p>Retail, HoReCa or bulk packs, labelled and sealed.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="send"></i></span><span class="step-num">07</span></div><h3>Dispatch</h3><p>Loaded with invoice, e-way bill and tracking.</p></div>
+          <div class="reveal step-card"><div class="step-top"><span class="step-icon"><i data-lucide="home"></i></span><span class="step-num">08</span></div><h3>Delivery</h3><p>Doorstep delivery and restocking follow-up.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" style="background:var(--cream-alt);">
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>FAQ<span class="rule"></span></span>
+        <h2 class="font-display">Questions buyers ask <span class="accent">before partnering</span></h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="reveal faq-item">
+          <button class="faq-q"><span>What products do you manufacture?</span><i data-lucide="plus"></i></button>
+          <div class="faq-a"><p>We manufacture spices, masala blends, papad, pickles, instant premixes and other traditional Indian food products under the SPR Masale and Rajshahi brands.</p></div>
+        </div>
+        <div class="reveal faq-item">
+          <button class="faq-q"><span>What is the difference between SPR Masale and Rajshahi?</span><i data-lucide="plus"></i></button>
+          <div class="faq-a"><p>Both are product brands under Lonari Foods. They target slightly different segments and price points, but share the same focus on authentic taste and quality.</p></div>
+        </div>
+        <div class="reveal faq-item">
+          <button class="faq-q"><span>Can I become a distributor?</span><i data-lucide="plus"></i></button>
+          <div class="faq-a"><p>Yes. We appoint distributors territory-wise across Maharashtra. Share your location, existing coverage and monthly volume through the contact form and our team will send the distributor kit with margin structure.</p></div>
+        </div>
+        <div class="reveal faq-item">
+          <button class="faq-q"><span>Do you supply wholesale orders?</span><i data-lucide="plus"></i></button>
+          <div class="faq-a"><p>We supply wholesalers, supermarkets, kirana chains, HoReCa and institutional buyers in bulk and retail-ready packing, with slab-wise pricing based on order quantity.</p></div>
+        </div>
+        <div class="reveal faq-item">
+          <button class="faq-q"><span>Which states do you supply?</span><i data-lucide="plus"></i></button>
+          <div class="faq-a"><p>Our active distribution network covers Maharashtra, with dispatch to neighbouring states on request. Export-ready supply is currently being developed.</p></div>
+        </div>
+        <div class="reveal faq-item">
+          <button class="faq-q"><span>How can I request pricing or a product list?</span><i data-lucide="plus"></i></button>
+          <div class="faq-a"><p>Send an enquiry through the contact form, WhatsApp or phone with your category and volume. You will receive a quotation and product catalogue within one working day.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="heading-block">
+        <span class="eyebrow"><span class="rule"></span>Contact<span class="rule"></span></span>
+        <h2 class="font-display">Request a quotation or <span class="accent">distributor kit</span></h2>
+        <p>Tell us your category, territory and monthly volume — we respond within one working day.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="reveal-left contact-form" id="enquiryForm">
+          <div class="form-grid">
+            <div class="field"><label for="name">Full name</label><input id="name" required placeholder="Your name" /></div>
+            <div class="field"><label for="business">Business name</label><input id="business" placeholder="Firm / store name" /></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" required placeholder="+91" /></div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com" /></div>
+            <div class="field full">
+              <label for="interest">I am interested in</label>
+              <select id="interest">
+                <option>Becoming a distributor</option>
+                <option>Wholesale / bulk supply</option>
+                <option>Retail store supply</option>
+                <option>Hotel, restaurant or catering supply</option>
+                <option>Product catalogue & pricing</option>
+              </select>
+            </div>
+            <div class="field full"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Territory, categories and expected monthly volume"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:24px; width:100%;"><i data-lucide="send"></i> Send enquiry</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+
+        <div class="reveal-right">
+          <ul class="contact-list">
+            <li><span class="contact-icon"><i data-lucide="phone"></i></span><div><p class="lbl">Phone</p><p class="val">+91 98814 31027</p></div></li>
+            <li><span class="contact-icon"><i data-lucide="mail"></i></span><div><p class="lbl">Email</p><p class="val">lonarifoods@gmail.com</p></div></li>
+            <li><span class="contact-icon"><i data-lucide="message-circle"></i></span><div><p class="lbl">WhatsApp</p><p class="val">Chat with our sales desk</p></div></li>
+            <li><span class="contact-icon"><i data-lucide="map-pin"></i></span><div><p class="lbl">Corporate office</p><p class="val">1089, Chhatrapati Shivaji Maharaj Rd, Subhash Nagar, Shukrawar Peth, Pune, Maharashtra 411002</p></div></li>
+            <li><span class="contact-icon"><i data-lucide="map-pin"></i></span><div><p class="lbl">Manufacturing unit</p><p class="val">Lonari Food Products, A/p Velu Tal, Dist. Bhor, Pune, Maharashtra 412205</p></div></li>
+            <li><span class="contact-icon"><i data-lucide="clock"></i></span><div><p class="lbl">Business hours</p><p class="val">Mon – Sat · 9:30 AM – 7:00 PM IST</p></div></li>
+          </ul>
+          <div class="map-placeholder">
+            <div>
+              <i data-lucide="map-pinned" style="color:var(--paprika);"></i>
+              <p class="title">Google Map placeholder</p>
+              <p class="sub">Embed the corporate or factory location map here once finalised.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter">
+    <div class="wrap">
+      <h3>Get trade offers by email</h3>
+      <form id="newsletterForm">
+        <input type="email" required placeholder="you@company.com" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="logo-title font-display">Lonari Foods</span>
+      <p>Authentic Indian spices, masalas, papad, pickles and premixes under the SPR Masale and Rajshahi brands. Rasoighar Ka Raja.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get in touch</h4>
+      <ul>
+        <li>+91 98814 31027</li>
+        <li>lonarifoods@gmail.com</li>
+        <li>Pune, Maharashtra</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">© 2026 Lonari Foods Products. All rights reserved.</div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item .faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Contact form (no backend yet — replace with real handler)
+  document.getElementById('enquiryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formMsg').textContent = 'Thank you — your enquiry has been noted. Our team will get in touch shortly.';
+  });
+  document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.reset();
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
